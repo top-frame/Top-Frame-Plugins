@@ -1,0 +1,24 @@
+name: Plugin lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint every plugin
+        run: |
+          status=0
+          for dir in */; do
+            [ -f "${dir}plugin.json" ] || continue
+            if ! scripts/plugin-lint.sh "$dir" >/dev/null; then
+              scripts/plugin-lint.sh "$dir" || true
+              echo "::error title=Plugin lint::${dir} failed"
+              status=1
+            fi
+          done
+          exit "$status"
