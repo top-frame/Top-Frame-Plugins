@@ -3,7 +3,7 @@
 Plugins for **Top Frame 5.0**, the macOS menu bar app. Top Frame 5.0 is in public beta; download it from
 [the Top Frame releases page](https://github.com/top-frame/top-frame/releases).
 
-**33 plugins**, listed in the in-app plugin store (Settings › Plugins). Every one passes
+**34 plugins**, listed in the in-app plugin store (Settings › Plugins). Every one passes
 `scripts/plugin-lint.sh`, the same check CI runs: manifest rules, entry syntax, a real run under the app's
 sandbox, output rows the app can parse, and no secret-looking output. Each carries store metadata: quality
 (1 to 5), measured RAM per run, category and icon.
@@ -31,6 +31,7 @@ Either way, a plugin stays switched off until you enable it.
 | Plugin | id | Category | Quality | RAM per run | Refresh | Icon | What it does |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Ask My Mac](ask-my-mac/) | `ask-my-mac` | ai | 3/5 | ~3 MB | 15 min | `chat` | Ask plain-language questions about your own recorded history (battery, DVR, disk), answered by a local model or your own API key. |
+| [Top Frame Detect](topframe-detect/) | `topframe-detect` | ai | 4/5 | ~3 MB | 1 min | `eye` | Whether Top Frame Detect, the offline AI text and image detector, is installed, with links to get it and read how it works. |
 | [Backup age](backup-age/) | `backup-age` | data | 3/5 | ~3 MB | 1 h | `archive` | How old the newest restic snapshot or rsync target is, with the repository string, never a password. |
 | [Battery health](battery-health/) | `battery-health` | battery | 5/5 | ~3 MB | 1 min | `batt` | Battery health percentage and cycle count from the IO Registry, with charge level in the dropdown. |
 | [Battery plus](battery-plus/) | `battery-plus` | battery | 5/5 | ~3 MB | 1 min | `batt` | Charge, health, cycles, battery temperature and charger watts from the IO Registry, plus the overnight drain Top Frame recorded over time. |
@@ -64,7 +65,7 @@ Either way, a plugin stays switched off until you enable it.
 | [TLS expiry](tls-expiry/) | `tls-expiry` | security | 4/5 | ~8 MB | 6 h | `lock` | Days until the TLS certificate for one host expires, read from the live handshake. |
 | [Uptime and load](uptime-load/) | `uptime-load` | system | 5/5 | ~4 MB | 15 s | `clock` | Uptime, load average and the busiest process by CPU, with an honest row when the sandbox blocks ps. |
 
-Categories: ai 1, battery 2, data 7, developer 5, network 4, security 4, system 10.
+Categories: ai 2, battery 2, data 7, developer 5, network 4, security 4, system 10.
 
 ## Writing a plugin
 
