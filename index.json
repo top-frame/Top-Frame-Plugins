@@ -644,6 +644,26 @@
       }
     },
     {
+      "id": "topframe-detect",
+      "name": "Top Frame Detect",
+      "description": "Whether Top Frame Detect, the offline AI text and image detector, is installed, with links to get it and read how it works.",
+      "category": "ai",
+      "icon": "eye",
+      "quality": 4,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "topframe-detect",
+      "files": {
+        "README.md": "698edf505b6ac47a3d13a17db7098faa7363cdb50a28d2e8c5a37dccd55c7ab9",
+        "plugin.json": "62ecbeb512d32c53bec943a6d210e648462f1ad4120630a5c74374c228b900c2",
+        "topframe-detect.sh": "8fc1329f26dd700149c1f0604c2f349305c85357554cfc191265b96c16a9bc87"
+      }
+    },
+    {
       "id": "uptime-load",
       "name": "Uptime and load",
       "description": "Uptime, load average and the busiest process by CPU, with an honest row when the sandbox blocks ps.",
