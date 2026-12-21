@@ -1,0 +1,21 @@
+{
+  "id": "template",
+  "name": "Plugin template",
+  "description": "Starter plugin: copy this folder to start a new Top Frame plugin. It prints one menu-bar title and one row.",
+  "entry": "run.sh",
+  "refreshSeconds": 60,
+  "timeoutSeconds": 10,
+  "environment": [
+    "TEMPLATE_TARGET"
+  ],
+  "permissions": {
+    "network": false,
+    "data": false
+  },
+  "render": "both",
+  "guide": "https://github.com/top-frame/Top-Frame-Plugins/blob/main/docs/WRITING-A-PLUGIN.md",
+  "quality": 5,
+  "ramMb": 3,
+  "icon": "plug",
+  "category": "system"
+}

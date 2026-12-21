@@ -1,0 +1,39 @@
+name: Plugin idea
+description: Suggest a plugin for the Top Frame store
+labels: ["plugin-idea"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      description: What would the menu-bar item be called?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it shows
+      description: The menu-bar title and the rows in the dropdown.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where the data comes from
+      description: A local command, a public API, or a file. Say whether it needs network or access to Top Frame's own data.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [system, battery, network, developer, security, data, ai]
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read docs/WRITING-A-PLUGIN.md
+          required: false

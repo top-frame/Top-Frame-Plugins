@@ -9,8 +9,9 @@ jobs:
   lint:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: Lint every plugin
+      - uses: actions/checkout@v4
+
+      - name: Lint every plugin and the template
         run: |
           status=0
           for dir in */; do
@@ -22,3 +23,11 @@ jobs:
             fi
           done
           exit "$status"
+
+      - name: No emoji anywhere
+        run: python3 scripts/check-no-emoji.py
+
+      - name: Catalog index is up to date
+        run: |
+          python3 scripts/build-index.py
+          git diff --exit-code index.json

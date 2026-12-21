@@ -76,14 +76,14 @@ fi
 glyph=''
 state=''
 if [ "$charging" = Yes ]; then
-  glyph='⚡'
+  glyph='↑'
   state='charging'
 elif [ "$plugged" = Yes ]; then
   if [ "$fully" = Yes ] || { [ -n "$pct" ] && [ "$pct" -ge 100 ]; }; then
-    glyph='✓'
+    glyph='full'
     state='plugged in, full'
   else
-    glyph='🔌'
+    glyph='AC'
     state='plugged in, not charging'
   fi
 else
@@ -128,7 +128,10 @@ if [ -n "$dir" ]; then
   for f in "$dir"/dvr-*.jsonl; do
     [ -f "$f" ] || continue
     latest=$f
-    samples="$samples$(sed -n 's/.*"ts":\([0-9][0-9]*\).*"battery":\([0-9][0-9]*\)\([.][0-9]*\)\{0,1\}.*/\1 \2\3/p' "$f" 2>/dev/null)"
+    # Command substitution strips the trailing newline, so put one back: two daily files must not
+    # glue the last record of one onto the first record of the next (Astra F11).
+    samples="$samples$(sed -n 's/.*"ts":\([0-9][0-9]*\).*"battery":\([0-9][0-9]*\)\([.][0-9]*\)\{0,1\}.*/\1 \2\3/p' "$f" 2>/dev/null)
+"
     tops="$tops$(awk '
       function after(s, k,   i) { i = index(s, k); return i ? substr(s, i + length(k)) : "" }
       function upto(s, ch,   i) { i = index(s, ch); return i ? substr(s, 1, i - 1) : s }
@@ -140,7 +143,8 @@ if [ -n "$dir" ]; then
         gsub(/\|/, " ", name)
         if (ts != "" && cpu != "") print ts "|" name "|" cpu
       }
-    ' "$f" 2>/dev/null)"
+    ' "$f" 2>/dev/null)
+"
   done
 fi
 
