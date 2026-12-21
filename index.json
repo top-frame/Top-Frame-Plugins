@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "ask-my-mac",
+      "name": "Ask My Mac",
+      "description": "Ask plain-language questions about your own recorded history (battery, DVR, disk), answered by a local model or your own API key.",
+      "category": "ai",
+      "icon": "chat",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 900,
+      "permissions": {
+        "network": true,
+        "data": true
+      },
+      "path": "ask-my-mac",
+      "files": {
+        "README.md": "4035bdd9f6608e20273ddd462d47b29eb0dc8b5cb0794b85ab45bcdec795a076",
+        "ask-my-mac.js": "17da5e254bf8e0a1966c5020052326673f12b6c732d8244da9e390e3a1493fc8",
+        "ask-my-mac.sh": "2a9dcef301892ab2fafd60b19345b83b7c23c9edd06ef3b5e91c941a475c8c7e",
+        "package.json": "8005a3491db7d92f36ac66369861589f9c47123d3a7c71e643fc2c06168cd45a",
+        "plugin.json": "c75351f24cb720afd21000bd8fb3ffbe9e0a8b0af4f14cd84122343dbbfca34f"
+      }
+    },
+    {
+      "id": "backup-age",
+      "name": "Backup age",
+      "description": "How old the newest restic snapshot or rsync target is, with the repository string, never a password.",
+      "category": "data",
+      "icon": "archive",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 3600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "backup-age",
+      "files": {
+        "README.md": "d1a993074c1f3076201309efab5d1fd57c8ac39e9494a93c49153512cdff1a88",
+        "backup-age.sh": "0417e7a9cc76ae2a72313f00af65c888c2d099708f5f968bda98d6fe6c35ecdd",
+        "plugin.json": "65413eaeed0e135b138b60a0fae22ce21cc6e89d4b4b8ff5645860b0f3c07323"
+      }
+    },
+    {
+      "id": "battery-health",
+      "name": "Battery health",
+      "description": "Battery health percentage and cycle count from the IO Registry, with charge level in the dropdown.",
+      "category": "battery",
+      "icon": "batt",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "battery-health",
+      "files": {
+        "README.md": "e6978c894a33005e26f7b4f24629dde7a151353a1653d4372b21bf49641637f1",
+        "battery-health.sh": "8e7ecd15fe2867eb71bb2f591599ee92f19da5207b76bbb8a04fe238cdf330a0",
+        "plugin.json": "0de2be195fcb2f79453bc7f1ccbafc15b34d9cec9e4493587329951683bcd10c"
+      }
+    },
+    {
+      "id": "battery-plus",
+      "name": "Battery plus",
+      "description": "Charge, health, cycles, battery temperature and charger watts from the IO Registry, plus the overnight drain Top Frame recorded over time.",
+      "category": "battery",
+      "icon": "batt",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": true
+      },
+      "path": "battery-plus",
+      "files": {
+        "README.md": "f330d053108b6eec7c17e739f028bfc32756e31f285098c1bb92d5f1333f9869",
+        "battery-plus.sh": "d007ce42b38c29d7a12648a8d3d95532734b50641c0b9d01c9d14d8fcd475fa1",
+        "plugin.json": "1221a926ab986c65253ce9d358898b05f654a0ea08b21c66f2f81a2f05e38181"
+      }
+    },
+    {
+      "id": "brew-outdated",
+      "name": "Outdated Homebrew formulae",
+      "description": "How many Homebrew formulae are behind, served from a 6-hour cache because brew is slow.",
+      "category": "developer",
+      "icon": "box",
+      "quality": 4,
+      "ramMb": 297,
+      "refreshSeconds": 21600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "brew-outdated",
+      "files": {
+        "README.md": "f3ac037afb1382cf8077e434d113104b69a44eb3bf4aa11005a0906c692560be",
+        "brew-outdated.sh": "4152387c26dfbc3f6b5859749c368da98513aa25802109eccd6e77587650df16",
+        "plugin.json": "8e785026081173ac3dd1808a53619783a9a822ece0968292d2d8a9674c28563c"
+      }
+    },
+    {
+      "id": "cpu-arch",
+      "name": "Chip and cores",
+      "description": "The Mac's chip, architecture, CPU core split and installed memory, read from sysctl and uname.",
+      "category": "system",
+      "icon": "cpu",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 3600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "cpu-arch",
+      "files": {
+        "README.md": "2cf46f395258b8490c183baca377caa481f3a8c19b16cdb8723d113baf814569",
+        "cpu-arch.sh": "1ba832a113f3eaa1fc72bcb79cd286fa0434977b3ee71be09988a6651ce29d99",
+        "plugin.json": "8343d82520876e20a2d800bb5a1348096fe78c64698d281f3a0411fc1365016a"
+      }
+    },
+    {
+      "id": "crypto-price",
+      "name": "Crypto price",
+      "description": "BTC or ETH price with its 24-hour move in the bar, both coins and the reading time in the dropdown. CoinGecko, no key.",
+      "category": "data",
+      "icon": "coin",
+      "quality": 4,
+      "ramMb": 6,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "crypto-price",
+      "files": {
+        "README.md": "41044579cb3039d0e645b7f5bb2738b4deebff629d9d22fb502e021fef3a5ec8",
+        "crypto-price.sh": "37bdbff280d4e4090fadab9c29aab6e78f0c0c494df815c75340d1de61bafc0f",
+        "plugin.json": "1482876f56e4e68f179c453d58de9250b41df890c371b89b85ac463932c459df"
+      }
+    },
+    {
+      "id": "daylight",
+      "name": "Daylight",
+      "description": "Sunrise, sunset and the daylight left today for one city, from Open-Meteo. The bar is the daylight remaining.",
+      "category": "data",
+      "icon": "sun",
+      "quality": 4,
+      "ramMb": 3,
+      "refreshSeconds": 3600,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "daylight",
+      "files": {
+        "README.md": "fe81661bd4d086a657d64c0328dc05ae3824ee25c09db2172349a1d4d4f0d684",
+        "daylight.sh": "33af4b7eeb5951d746efcf0c03a25f19de638ff2f8bbdaee6292b9dfe210521c",
+        "plugin.json": "74c88cd42af8f54da3210e9a597ca76faa8d74c07ab2c314f59783886264f3db"
+      }
+    },
+    {
+      "id": "disk-free",
+      "name": "Disk free space",
+      "description": "Free space on the boot volume and disk SMART status, with a plain warning row below 10% free.",
+      "category": "system",
+      "icon": "disk",
+      "quality": 5,
+      "ramMb": 8,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "disk-free",
+      "files": {
+        "README.md": "3193dd946d9085aca9587b8a59e46531e1640e35c989e300bf7ad94a10ff59c1",
+        "disk-free.sh": "f059a59b27bff01d06d236a0639afc5709fd2cb36ce3815768c24ae6c9d0f45c",
+        "plugin.json": "9429aab183787630fbf97cf6818b0366d786ef61ed137a83eddd83ef82ed765b"
+      }
+    },
+    {
+      "id": "docker-ps",
+      "name": "Running containers",
+      "description": "How many Docker containers are running, with up to three names.",
+      "category": "developer",
+      "icon": "box",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "docker-ps",
+      "files": {
+        "README.md": "2787b1d8158efce098faa83c28572a929b5bb0f3432a25639a7ba2750c1e6f5f",
+        "docker-ps.sh": "1a2354d1b1184f9ff2117cfb7d70c5555883f770d134a8884b1dcb0c9dfcbcb1",
+        "plugin.json": "410fded9751ea95c2cd3891a06664b760854a2e313f1db6b99a77cc6b6503d18"
+      }
+    },
+    {
+      "id": "fan-speed",
+      "name": "Fan speed",
+      "description": "Fan RPM when this Mac exposes it without root, and an honest row when it does not.",
+      "category": "system",
+      "icon": "fan",
+      "quality": 4,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "fan-speed",
+      "files": {
+        "README.md": "62c7b93f67c599789e24341bcf95f5555678ab5b042725490e0f72ab54482873",
+        "fan-speed.sh": "ad43bba94ef373879a9ec794e997e0b089eeeb7ff9101f2dc9230e1e4df16102",
+        "plugin.json": "9a1e5b687bd524c2f3a6ddc79d2dffdd6fbe7b4bb61aadadc2b90a2f8fc064ad"
+      }
+    },
+    {
+      "id": "firewall-state",
+      "name": "Firewall state",
+      "description": "macOS application firewall state: global on/off, stealth mode and block-all, read without root.",
+      "category": "security",
+      "icon": "shield",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "firewall-state",
+      "files": {
+        "README.md": "90b65de1db60b5540e8a9f2c44c9e82632a92c03c46b0f316de1bd0c666f0b7b",
+        "firewall-state.sh": "3623471ca83141d6b10a34dff67ba309b933458eb1411503bf11ad616deadba8",
+        "plugin.json": "bad7bb1b528ecaf188029737c1aca36288a29437130b7c5a7c91afdeb2596033"
+      }
+    },
+    {
+      "id": "github-ci",
+      "name": "GitHub CI",
+      "description": "The latest GitHub Actions run for one repository: status, conclusion and branch.",
+      "category": "developer",
+      "icon": "wrench",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "github-ci",
+      "files": {
+        "README.md": "da754e98ccf15a485c3bb09627d09a56fcfb70743def48254f8ddfc7430dbe0a",
+        "github-ci.sh": "434e621cc6ec946b4408887c567a65549ade73dae3ad91c9b9aa684b0ce0955b",
+        "plugin.json": "00a5a8ac820cc6e942158662af539a2743cfdccd5426cee3b04799e079a19070"
+      }
+    },
+    {
+      "id": "github-notifications",
+      "name": "GitHub notifications",
+      "description": "Unread GitHub notification count for the token's account, read from the notifications API.",
+      "category": "developer",
+      "icon": "bell",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "github-notifications",
+      "files": {
+        "README.md": "386f0814f666cd031e5a4b8c8c80f9fcfebc9dd9a213a9d3ace529bbd5f40a74",
+        "github-notifications.sh": "5ffbabb4f3ba31b7857a19eeff2f7f5e5eb162f66abde57d97cca779ba07ef34",
+        "plugin.json": "caac0d4ce20a09b3d4a68b98cc791058c80e8a307f5e4ad9112f4a3b39a45f87"
+      }
+    },
+    {
+      "id": "gpu-load",
+      "name": "GPU load",
+      "description": "GPU utilisation, core count and in-use memory from the IO Registry, no root and no network.",
+      "category": "system",
+      "icon": "gpu",
+      "quality": 5,
+      "ramMb": 4,
+      "refreshSeconds": 30,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "gpu-load",
+      "files": {
+        "README.md": "53cc0d861efba983115463ca093da782c3327d456a9d1e504703fcf6f4e9b4d1",
+        "gpu-load.sh": "e3809fbb4d8998a709491c494757a59cc89fbf27e7bf4a8ca00b6cd693b167c8",
+        "plugin.json": "0a4b3f7765aba677d708a4412eff3140ed4b0e99c3a3df4ae73d7627817b41b6"
+      }
+    },
+    {
+      "id": "hackernews",
+      "name": "Hacker News",
+      "description": "Top Hacker News story: its score in the menu bar, the top five with points and comments in the dropdown.",
+      "category": "data",
+      "icon": "news",
+      "quality": 5,
+      "ramMb": 6,
+      "refreshSeconds": 600,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "hackernews",
+      "files": {
+        "README.md": "af3eeddd9425401743e15918d26ec9172f2c4fa4b9b774c8c019c0c11b36a155",
+        "hackernews.sh": "94cd9d32740b0c03d9fff3cf43ec3faedb8f5f6b87ea7bfc40f358710bde363e",
+        "plugin.json": "fca26f4a7853f36e94bf07104602fdf000b81a05d3e3b930936e922020e3ebe7"
+      }
+    },
+    {
+      "id": "iostat-disk",
+      "name": "Disk throughput",
+      "description": "Live read/write throughput for the boot disk, sampled over one second with iostat.",
+      "category": "system",
+      "icon": "activity",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 30,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "iostat-disk",
+      "files": {
+        "README.md": "beab609bdcb5d7e3d2af88651f120af58511a8a596066a176eb7b9b1c3db876b",
+        "iostat-disk.sh": "3a01c4d09be27aa4fd605707ce7b3d6f031af5f7df6af116a179892ea1039593",
+        "plugin.json": "00f36b52f14ddb9ceaff20cd24ff4971bae85ea4f4b7aa97d2a9a9301db1a431"
+      }
+    },
+    {
+      "id": "json-api",
+      "name": "JSON API value",
+      "description": "Fetch any JSON URL and show the value at a dot-path, with an optional unit suffix.",
+      "category": "developer",
+      "icon": "code",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 120,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "json-api",
+      "files": {
+        "README.md": "c2ec485dd479ca3a09e259c2df74dd2c0ab398aaeab52b4e665fbab8c431f92e",
+        "json-api.sh": "f923dc4602ccce9c9667e6950f1ed6a74977197f25fa05212da79b32315bf5e0",
+        "plugin.json": "c30d0514568117998adcb53c2b36282ff451dd50016e32b3159b91e61c0e6d26"
+      }
+    },
+    {
+      "id": "macos-version",
+      "name": "macOS version",
+      "description": "The macOS version and build from sw_vers, plus the Darwin kernel version.",
+      "category": "system",
+      "icon": "laptop",
+      "quality": 5,
+      "ramMb": 4,
+      "refreshSeconds": 3600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "macos-version",
+      "files": {
+        "README.md": "36fc61bf7238913ef4173b8af5ce2b5a64ac672c586741a06e8d3cf4b0c34d0e",
+        "macos-version.sh": "1c416ab76a5579177aee88e5fa02ad5ff47094c3f9223df8fadefe34c1e9b42d",
+        "plugin.json": "5e585bef7cedaacc642a4f2a52db4d641ee4c4578e32d6be137553b4f434ad32"
+      }
+    },
+    {
+      "id": "memory-pressure",
+      "name": "Memory pressure",
+      "description": "System-wide memory free percentage from memory_pressure, with wired, compressed and app memory from vm_stat.",
+      "category": "system",
+      "icon": "mem",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "memory-pressure",
+      "files": {
+        "README.md": "d3781ab8fc75d936dbf002aadd362ed54760090d8d64ba078a9e044098fc63a4",
+        "memory-pressure.sh": "184a23b8a57033216fb12a8d5082c800190d54c5f31d7ca14ca4566a0208a238",
+        "plugin.json": "8045c38dd255a343dc64ae19c9319c89ae2940608e2f6eb64c58daaabec331ed"
+      }
+    },
+    {
+      "id": "moon-phase",
+      "name": "Moon phase",
+      "description": "Tonight's moon phase and illumination, and the dates of the next new and full moon, computed locally.",
+      "category": "data",
+      "icon": "moon",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 21600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "moon-phase",
+      "files": {
+        "README.md": "99934df6719da3570fc9e4b80f4694ab4160cca3cece88d983f6c48fa69908d1",
+        "moon-phase.sh": "a8bc8c192ac83c3626d96c70b212961e5e63d020c4b8a3dd766375c87d646c18",
+        "plugin.json": "c104e2e0abe843e2ebb199b4a9173a5798a5fd7170e84db8e3058c5d51e53971"
+      }
+    },
+    {
+      "id": "network-interfaces",
+      "name": "Local addresses",
+      "description": "The Mac's local IPv4/IPv6 addresses per active interface, plus the default gateway and its interface.",
+      "category": "network",
+      "icon": "net",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "network-interfaces",
+      "files": {
+        "README.md": "9bb1ec77c6b055ad8ff07c837b96b9fb552cda351164a47f574a69d8a3008850",
+        "network-interfaces.sh": "18f4c198ed4216427c2e731c9acb627ed24e9b1b0ee19aefced50a28b9e7a638",
+        "plugin.json": "c247ea0302e687c88d0b17969fec71c30ed711d96889a49c8e1109bbe369d549"
+      }
+    },
+    {
+      "id": "pihole-stats",
+      "name": "Pi-hole blocked queries",
+      "description": "Queries blocked today on a Pi-hole, with the blocked share and whether blocking is on.",
+      "category": "security",
+      "icon": "shield",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "pihole-stats",
+      "files": {
+        "README.md": "6af62b222182739a6e5e4a45f612baf2dcd7571756ac3b749bc28883effb40fe",
+        "pihole-stats.sh": "1e653708a79bb7e2aa3739b6d710c4912c1e77008405c5351241cc7942669fc3",
+        "plugin.json": "86eee6d703d9f5135522b6af39ccfa300b8e45d9c8342ec7735583ebab54340f"
+      }
+    },
+    {
+      "id": "port-check",
+      "name": "Port check",
+      "description": "Whether host:port accepts a TCP connection, with the latency of the last check and the previous two.",
+      "category": "network",
+      "icon": "plug",
+      "quality": 3,
+      "ramMb": 5,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "port-check",
+      "files": {
+        "README.md": "dd9340877d4af99748693afdcf10d1b0830947aef961a0be06ddede91d1f602f",
+        "plugin.json": "fd4f3659176c3ab5684859c0bc5a7d6876cdf64032b11cbc21c0cc73e1fd0847",
+        "port-check.sh": "a96d07b1f92de0e5d99038a9b90a2bd23b23a225e48e466577d0774b51abaa5a"
+      }
+    },
+    {
+      "id": "public-ip",
+      "name": "Public IP",
+      "description": "Your public IP address, and whether a VPN or tunnel interface is up.",
+      "category": "network",
+      "icon": "globe",
+      "quality": 5,
+      "ramMb": 6,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "public-ip",
+      "files": {
+        "README.md": "fdcdbb794769c5357295b2151290ca476584808899307148ac304a1f194a0f2c",
+        "plugin.json": "3f1904a1babd10b771c2fde28b9fd3a5f6f3333e1083213833bac6b5a25d318d",
+        "public-ip.sh": "a138fa195fb017e97bfe37eb723d05d3f03338a91ff6993dab6b7c9785b6467e"
+      }
+    },
+    {
+      "id": "rss-unread",
+      "name": "RSS unread",
+      "description": "Items in an RSS 2.0 or Atom feed: the count in the menu bar, the latest titles and dates in the dropdown.",
+      "category": "data",
+      "icon": "news",
+      "quality": 3,
+      "ramMb": 3,
+      "refreshSeconds": 900,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "rss-unread",
+      "files": {
+        "README.md": "f4e5f74e45bf9c4ea3934589a92b17246530a2340ca3749b0c57b08dd01993d4",
+        "plugin.json": "0e9962fc49332e77481db26e3bb70d9fe7daca4c941a41287a55c4e86f70c9aa",
+        "rss-unread.sh": "2003992714fb708509b2683f9375dca09539105609deb98ec6f08d8664789762"
+      }
+    },
+    {
+      "id": "sip-status",
+      "name": "System integrity",
+      "description": "System Integrity Protection and Gatekeeper state, read from csrutil and spctl without root.",
+      "category": "security",
+      "icon": "lock",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 3600,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "sip-status",
+      "files": {
+        "README.md": "6c69bf8b4ea9c555b625ca7fb65040082673c35a8f4778307475637afadd2e90",
+        "plugin.json": "520449fca6c103db656853813560d1f867f98f06442c91837fdb1e3bd6dd5d1d",
+        "sip-status.sh": "05cf1b028c0c71c90953d2a417d8334130add768b29944d511898d7cb7bc78e6"
+      }
+    },
+    {
+      "id": "stocks-watch",
+      "name": "Stocks watch",
+      "description": "A watchlist of tickers with price and day change; the first ticker's move is the bar. Yahoo chart JSON, no key.",
+      "category": "data",
+      "icon": "chart",
+      "quality": 4,
+      "ramMb": 6,
+      "refreshSeconds": 300,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "stocks-watch",
+      "files": {
+        "README.md": "846a9a725aa808be5edce9fb721fe43c532c5ee53bf7994b98aa398546235203",
+        "plugin.json": "163a70d514328db3b393b50a3956a40826446c4e855a5b656b18b6dffe9dee4d",
+        "stocks-watch.sh": "0ef634397898bfe901ba9ef7da211e64a06d4a1afcc58ca044337f7ff4bd7a06"
+      }
+    },
+    {
+      "id": "swap-used",
+      "name": "Swap used",
+      "description": "Swap file usage from sysctl, with cumulative swap-in and swap-out counters from vm_stat.",
+      "category": "system",
+      "icon": "gauge",
+      "quality": 5,
+      "ramMb": 3,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "swap-used",
+      "files": {
+        "README.md": "1f5aebdd8f6c37aa562dd0c84ac8a28eaebdc6b2d46f8ee49982f8634d503dfc",
+        "plugin.json": "d9e569be8590117454c77093a20fa1cff9b7b173634e08230a221c815d10c018",
+        "swap-used.sh": "9a8422df89cf9cfd7c7dd285faa1b074b9f279b40c039a25e978811727efcc37"
+      }
+    },
+    {
+      "id": "tailscale-status",
+      "name": "Tailscale",
+      "description": "Whether Tailscale is up, with online and offline peer counts and the tailnet name.",
+      "category": "network",
+      "icon": "link",
+      "quality": 4,
+      "ramMb": 5,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "tailscale-status",
+      "files": {
+        "README.md": "4f13b5ef419718f6dd1d6a0077f3cdcade9ff34e221fad1b19b2e3055515608e",
+        "plugin.json": "df15ead1d2cc459414c0ad0ff8ffc809462029bc9daf731b3f68a6333bd71ebb",
+        "tailscale-status.sh": "f297be5a233327766df324c871aa38e436484cee04787090ff8b1778cc633744"
+      }
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal",
+      "description": "Thermal pressure and CPU temperature from what macOS exposes without root, printing not reported when a sensor is absent.",
+      "category": "system",
+      "icon": "temp",
+      "quality": 5,
+      "ramMb": 4,
+      "refreshSeconds": 60,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "thermal",
+      "files": {
+        "README.md": "d5d8238d8811ddb38c2b24ba75037375260ac40abfb8788e1836f2dc90800698",
+        "plugin.json": "5380e44df2bd389cd931bfabe957deb132714dc07e50463fbd5e4fcf7941ed11",
+        "thermal.sh": "42b0b3b0aff22f705b5f365ab287b25d2d90523d879b2b25c96343f624a87474"
+      }
+    },
+    {
+      "id": "tls-expiry",
+      "name": "TLS expiry",
+      "description": "Days until the TLS certificate for one host expires, read from the live handshake.",
+      "category": "security",
+      "icon": "lock",
+      "quality": 4,
+      "ramMb": 8,
+      "refreshSeconds": 21600,
+      "permissions": {
+        "network": true,
+        "data": false
+      },
+      "path": "tls-expiry",
+      "files": {
+        "README.md": "4858d47deb09bbf500d9f14b3fa4ed460b78e49b5a33ed59753c866cf777aada",
+        "plugin.json": "c655e5c1f988a9de49ef8895c7115cebf2efb30436745f1188d2f9a907c9ff94",
+        "tls-expiry.sh": "5e190daa6ada280a4588c6c0efe3689150cc6595351a33f191d7302ff9f4fa67"
+      }
+    },
+    {
+      "id": "uptime-load",
+      "name": "Uptime and load",
+      "description": "Uptime, load average and the busiest process by CPU, with an honest row when the sandbox blocks ps.",
+      "category": "system",
+      "icon": "clock",
+      "quality": 5,
+      "ramMb": 4,
+      "refreshSeconds": 15,
+      "permissions": {
+        "network": false,
+        "data": false
+      },
+      "path": "uptime-load",
+      "files": {
+        "README.md": "840fc0a02223d0ac5cb9210178fb1c5b2c97ca28233e2d8d007c8214a07edc5e",
+        "plugin.json": "60c0af00814e41aabf7a1fd5568222b07617c56779a812c53ae07c0d3397955a",
+        "uptime-load.sh": "617b1bce2366c88701b65ad5b5b9bff8a19da9f45c71d9d897d5d181d28ffd9e"
+      }
+    }
+  ]
+}
